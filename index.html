@@ -221,7 +221,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div></div>
 </details>
 <details id="heat-sink">
-<summary><span class="num">02</span><span><span class="name">Plate-fin heat sink design</span><span class="kit">SOLIDWORKS · ANSYS Fluent · In progress</span><span class="meta">My first airflow simulation showed where air bypasses the fins and where heat builds up in the base.</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<summary><span class="num">02</span><span><span class="name">Heat sink design</span><span class="kit">SOLIDWORKS · ANSYS Fluent · In progress</span><span class="meta">My first airflow simulation showed where air bypasses the fins and where heat builds up in the base.</span></span><span class="toggle" aria-hidden="true"></span></summary>
 <div class="inside"><div class="copy"><h3>What</h3><p>How light can I make a heat sink while keeping the heated surface at or below 80 °C under a 50 W load?</p>
 <h3>How</h3><p>I built a parametric aluminum heat sink in SOLIDWORKS and ran a baseline simulation in Fluent. I traced airflow through the fin channels and compared the pressure and temperature fields.</p>
 <h3>Results</h3><p>The highest temperatures appeared near the center of the base. Some air passed around the fins. I’ll vary fin spacing and compare how it affects thermal resistance, pressure drop and mass.</p>
@@ -259,29 +259,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <h3>Results</h3><p>The model predicted 47 kg of xenon and 584 kg of hydrazine for the same mission. The electric system traded that propellant saving for a larger solar array, 1.78 m² compared with 1.05 m².</p>
 </div></div>
 </details>
-<details id="stage">
-<summary><span class="num">06</span><span><span class="name">Upper-stage propulsion trade study</span><span class="kit">Rocket propulsion · Mass and volume estimates</span><span class="meta">The liquid stage saved about 930 kg of propellant. The solid motor used about 1.7 m³ less propellant volume.</span></span><span class="toggle" aria-hidden="true"></span></summary>
-<div class="inside"><div class="copy"><h3>What</h3><p>I compared a pump-fed liquid oxygen and kerosene stage with a solid motor for 150 kN of vacuum thrust and 18 MN·s of total impulse.</p>
-<h3>How</h3><p>I used specific impulse to calculate mass flow and propellant mass. I then used propellant densities to estimate storage volume and sized the tanks and motor case.</p>
-<h3>Results</h3><p>Both designs required a 120-second burn. I estimated 5,400 kg of liquid propellant occupying 5.27 m³ and 6,330 kg of solid propellant occupying 3.56 m³.</p>
-</div></div>
-</details>
 <details id="turbopump">
-<summary><span class="num">07</span><span><span class="name">Liquid rocket turbopump sizing</span><span class="kit">Fluid mechanics · Regenerative cooling</span><span class="meta">The fuel pump needed higher discharge pressure, while the oxygen pump required more shaft power.</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<summary><span class="num">06</span><span><span class="name">Liquid rocket turbopump sizing</span><span class="kit">Fluid mechanics · Regenerative cooling</span><span class="meta">The fuel pump needed higher discharge pressure, while the oxygen pump required more shaft power.</span></span><span class="toggle" aria-hidden="true"></span></summary>
 <div class="inside"><div class="copy"><h3>What</h3><p>I sized the fuel and oxidizer pumps for a liquid rocket engine with a common drive shaft.</p>
 <h3>How</h3><p>I calculated pressure rise, flow rate, hydraulic head and power for each pump. I included the cooling jacket pressure loss in the fuel circuit and evaluated inlet conditions for cavitation.</p>
 <h3>Results</h3><p>The fuel pump needed a discharge pressure of 12.8 MPa to supply the cooling circuit. The oxygen pump required 11.7 MPa and handled more flow, drawing an estimated 0.97 MW versus 0.64 MW for the fuel pump.</p>
 </div></div>
 </details>
-<details id="hybrid">
-<summary><span class="num">08</span><span><span class="name">Hybrid rocket kick stage</span><span class="kit">Nozzle sizing · Propulsion analysis</span><span class="meta">I checked a 14.74 kN thrust estimate using both nozzle geometry and propellant flow.</span></span><span class="toggle" aria-hidden="true"></span></summary>
-<div class="inside"><div class="copy"><h3>What</h3><p>I sized a hybrid kick stage for a navigation satellite with a nozzle exit diameter limit of 0.36 m.</p>
-<h3>How</h3><p>I iterated on chamber conditions and nozzle expansion ratio. I calculated thrust from chamber pressure and throat area, then checked it against mass flow and effective exhaust velocity.</p>
-<h3>Results</h3><p>The two calculations agreed within 1 N at the modeled operating point. The resulting nozzle throat diameter was approximately 56 mm.</p>
-</div></div>
-</details>
 <details id="aqua-hut">
-<summary><span class="num">09</span><span><span class="name">Aqua Hut rainwater collector</span><span class="kit">Mechanical design · Arduino · Prototype testing</span><span class="meta">Our four-person team built a scale collector that responds to changes in humidity, temperature and rainfall.</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<summary><span class="num">07</span><span><span class="name">Aqua Hut rainwater collector</span><span class="kit">Mechanical design · Arduino · Prototype testing</span><span class="meta">Our four-person team built a scale collector that responds to changes in humidity, temperature and rainfall.</span></span><span class="toggle" aria-hidden="true"></span></summary>
 <div class="inside"><div class="copy"><h3>What</h3><p>We designed a collector for small almond farms. Its folding funnel increases the collection area during rain and covers the stored water between showers.</p>
 <h3>How</h3><p>I helped design the funnel in CAD and integrate the sensors with an Arduino. We tested the sensor readings and servo motion together on the bench.</p>
 <h3>Results</h3><p>In one test sequence, the collector deployed about 35 seconds after the test began and returned to its storage position at about 85 seconds. The sensor traces below show both events.</p>
@@ -291,7 +277,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div></div>
 </details>
 <details id="aircraft">
-<summary><span class="num">10</span><span><span class="name">Twin-fan radio-controlled aircraft</span><span class="kit">Flight controls · Preliminary design</span><span class="meta">I mapped the power and signal connections for a fixed-wing aircraft with two electric ducted fans.</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<summary><span class="num">08</span><span><span class="name">Twin-fan radio-controlled aircraft</span><span class="kit">Flight controls · Preliminary design</span><span class="meta">I mapped the power and signal connections for a fixed-wing aircraft with two electric ducted fans.</span></span><span class="toggle" aria-hidden="true"></span></summary>
 <div class="inside"><div class="copy"><h3>What</h3><p>I’m designing an RC aircraft for autonomous flight with a manual radio override.</p>
 <h3>How</h3><p>I compared battery and propulsion options by mass, endurance and cost. I mapped how the receiver, flight controller, motor controllers and servos connect.</p>
 <h3>Results</h3><p>The initial system layout identifies the power connections for both fans and the control path for manual override. I’m using it to plan wiring and component placement.</p>
