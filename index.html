@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexandra Lazarova | Aerospace Engineering at UC Davis</title>
+<meta name="description" content="Alexandra Lazarova, UC Davis aerospace engineering student. Explore wing aerodynamics, structural analysis, thermal design, spacecraft propulsion and prototype testing.">
+<meta property="og:title" content="Alexandra Lazarova | Engineering Portfolio">
+<meta property="og:description" content="From rocket ground stand CAD to aircraft aerodynamics. Explore my design decisions, simulation plots and prototype tests.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(assets/inter-regular.woff) format("woff")}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(assets/inter-bold.woff) format("woff")}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:18px}
+body{margin:0;background:white;color:#161616;font:400 16px/1.55 Inter,Arial,sans-serif;letter-spacing:-.015em}
+main{max-width:1020px;margin:auto;padding:54px 44px 40px}
+header{margin:0 0 44px}
+h1,h2,h3,p,figure{margin:0}
+.eyebrow,h2,.num{font:400 12px/1.4 'SFMono-Regular',Consolas,'Liberation Mono',monospace;text-transform:uppercase;letter-spacing:.075em}
+.eyebrow,.num{color:#555}
+h1{font-size:clamp(35px,6vw,62px);line-height:1.07;letter-spacing:-.064em;margin:17px 0 14px}
+.intro{font-size:clamp(17px,1.7vw,19px);line-height:1.55;letter-spacing:-.024em;max-width:66ch;color:#333;text-wrap:pretty}
+.degree{font-size:14px;color:#545454;margin:14px 0 0}
+section+section{margin-top:40px}
+.sectionHead,.toolbar,.buttons,footer{display:flex;align-items:center;gap:9px}
+.sectionHead,footer{justify-content:space-between}
+.sectionHead{border-bottom:1.5px solid;padding-bottom:12px}
+h2{font-weight:700;font-size:13px}
+button{color:inherit;background:none;padding:0;border:none;cursor:pointer;font:inherit;letter-spacing:inherit}
+button svg{width:16px;height:16px;flex-shrink:0}
+:focus-visible{outline:3px solid #2769b2;outline-offset:3px}
+.all,.buttons button,.tool{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:14px;line-height:1.3;padding:9px 14px;border:1px solid #c9c9c9;border-radius:7px;min-height:41px;background:white}
+.buttons{flex-wrap:wrap;gap:7px}
+
+.buttons button{font-size:13px;padding:9px 13px}
+.buttons button[aria-pressed=true],.tool{background:#171717;color:white;border-color:#171717}
+.all{font-size:13px;min-height:38px}
+
+details{border-bottom:1px solid #d1d1d1;scroll-margin-top:12px}
+summary{cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) 44px;align-items:center;gap:16px;padding:22px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+#aprl summary{grid-template-columns:minmax(0,1fr) 44px}
+.name{display:block;font-size:clamp(19px,2.24vw,23px);letter-spacing:-.035em;line-height:1.3;font-weight:700;text-wrap:pretty}
+.kit{display:block;color:#5b5b5b;font-size:14px;line-height:1.45;margin-top:5px}
+.meta{display:block;color:#373737;font-size:15px;margin-top:7px;line-height:1.5;max-width:82ch;text-wrap:pretty}
+details[open] .meta{display:none}
+.toggle{border-radius:50%;width:44px;height:44px;background:#141414;color:white;display:grid;place-items:center}
+.toggle:before,.toggle:after{content:'';grid-area:1/1;background:currentColor;width:16px;height:2px}
+.toggle:after{transform:rotate(90deg)}
+details[open] .toggle{color:#181818;background:#eee}
+details[open] .toggle:after{display:none}
+.inside{padding:2px 60px 28px 50px}
+#aprl .inside{padding-left:0}
+.copy{display:grid;grid-template-columns:88px minmax(0,1fr);row-gap:15px}
+.copy p{color:#363636;text-wrap:pretty;line-height:1.6}
+h3{font-weight:700;font-size:15px;padding-top:1px;letter-spacing:-.02em}
+.gallery{margin-top:24px}
+.buttons{margin-bottom:12px}
+figure+figure{margin-top:20px}
+.gallery.ready figure{margin-top:0}
+.frame{display:grid;place-items:center;position:relative;width:100%;cursor:zoom-in;border-radius:7px;overflow:hidden;border:1px solid #d7d7d7}
+.frame img{display:block;width:100%;height:auto;max-height:515px;object-fit:contain}
+#wing .frame img,#satellite .frame img{max-width:680px}
+#satellite .frame{background:#fafafa}
+#aqua-hut .frame{background:#e5e4d9}
+.frame .zoom{position:absolute;display:grid;place-items:center;top:8px;right:8px;width:34px;height:34px;background:#fff;color:#111;border:1px solid #d4d4d4;border-radius:50%}
+figcaption,#desc{font-size:14px;line-height:1.55;margin-top:10px;color:#444;text-wrap:pretty}
+footer{padding-top:26px;color:#555;font-size:14px}
+footer a{color:inherit;text-underline-offset:4px;white-space:nowrap}
+dialog{width:min(96vw,1450px);max-width:100vw;background:white;color:#161616;border:0;border-radius:12px;padding:16px;max-height:96dvh}
+dialog::backdrop{background:rgba(0,0,0,.76)}
+body:has(dialog[open]){overflow:hidden}
+.toolbar{margin-bottom:12px}
+.toolbar strong{margin-right:auto;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.tool{width:42px;padding:0;flex:none}
+#viewport{overflow:auto;max-height:68vh}
+#viewport.enlarged #big{width:max(180%,880px);max-height:none}
+#big{width:100%;display:block;max-height:68vh;object-fit:contain}
+.num svg{display:block;color:#282828}
+#figures-aprl{width:min(82%,268px);margin:20px auto 0}
+#figures-aprl figcaption{text-align:center;margin-top:7px}
+#figures-aprl .zoom{width:28px;height:28px;top:6px;right:6px}
+#figures-aprl .frame{grid-template-columns:minmax(0,1fr)}
+@media(min-width:840px){
+ #aprl .inside{display:grid;grid-template-columns:minmax(0,1fr) min(30%,268px);column-gap:clamp(24px,3vw,34px);align-items:center;padding-right:0}
+ #figures-aprl{width:100%;min-width:0;margin:0}
+}
+#aprl .frame img{max-height:none}
+#aprl figcaption a,#desc a{color:inherit;text-underline-offset:4px}
+@media(hover:hover){
+summary:hover .name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.buttons button[aria-pressed=false]:hover,.all:hover{background:#f2f2f2;border-color:#888}
+.tool:hover{background:#454545}}
+@media(max-width:920px){main{padding:40px 5.5vw}}
+@media(max-width:730px){
+main{padding-top:34px}header{margin-bottom:34px}
+.inside{padding:0 0 24px}summary,#aprl summary{grid-template-columns:minmax(0,1fr) 42px;gap:12px;padding:19px 0}
+.toggle{width:42px;height:42px}.num{display:none}.kit{font-size:13px}.meta,.copy p{font-size:15px}
+.copy{grid-template-columns:78px minmax(0,1fr)}.eyebrow{font-size:11px;letter-spacing:.035em}
+.buttons{gap:6px}.buttons button{padding:9px 11px;min-height:42px}
+footer{font-size:13px}.frame .zoom{width:28px;height:28px;top:4px;right:4px}
+}
+@media(max-width:530px){.copy{display:block}h3{margin:16px 0 3px}h3:first-child{margin-top:0}
+h1{font-size:clamp(28px,8.8vw,45px)}
+.degree{font-size:13px}.toolbar{gap:6px;flex-wrap:wrap}.toolbar strong{width:100%;font-size:14px}.intro{font-size:17px}dialog{padding:11px}
+.buttons button{padding:8px 10px}.toggle{width:39px;height:39px}.gallery{margin-top:18px}}
+@media print{.toggle,.all,.buttons,.zoom,dialog,footer a{display:none!important}main{padding:0}details{break-inside:avoid}.frame img{max-height:230px}}
+</style>
+<!-- Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
+
+</head>
+<body>
+<main id="top" class="portfolio">
+<header>
+<p class="eyebrow">University of California, Davis</p>
+<h1>Alexandra Lazarova</h1>
+<p class="intro">I’m an aerospace engineering student interested in mechanical design, structural analysis and testing.</p>
+<p class="degree">B.S. Aerospace Science and Engineering · Materials Science minor · December 2027</p>
+</header>
+<section aria-labelledby="exp"><div class="sectionHead"><h2 id="exp">Experience</h2></div><details id="aprl">
+<summary><span><span class="name">Aggie Propulsion &amp; Rocketry Lab</span><span class="kit">Propellant Feed Subteam · September 2025 – June 2026</span><span class="meta">I helped design a liquid rocket ground stand, from estimating pressure losses to fitting supplier hardware into the assembly.</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="inside"><div class="copy"><h3>What</h3><p>I worked on a team designing a ground stand and propellant feed system for a liquid bipropellant rocket, balancing pressure requirements, component availability and cost.</p>
+<h3>How</h3><p>I developed feed system schematics in Figma and evaluated supplier components based on pressure ratings and cost. I helped develop the ground stand assembly in Onshape, integrating supplier CAD models and designing a custom mounting clamp and pipes. I also used the team's existing Python model to evaluate pressure losses and nitrogen requirements.</p>
+<h3>Results</h3><p>Our team developed a 3D ground stand assembly and detailed feed system schematics. I co-authored a technical guide documenting calculations and engineering assumptions for future team members. We presented weekly progress updates and design decisions to other propulsion subteams.</p>
+</div>
+<div class="gallery" id="figures-aprl">
+<div class="buttons" role="group" aria-label="APRL figures" hidden></div>
+<figure id="aprl-figure-1" data-label="Engine test">
+<button type="button" class="frame" aria-label="Enlarge APRL engine test photo"><img loading="lazy" width="2048" height="1365" alt="A rocket engine firing horizontally on an APRL ground test stand in the desert." src="assets/aprl-test.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button>
+<figcaption><a href="https://aprl.space/" target="_blank" rel="noopener noreferrer" aria-label="Visit the Aggie Propulsion and Rocketry Lab website">https://aprl.space/</a></figcaption>
+</figure></div></div>
+</details></section>
+<section id="projects" aria-labelledby="work"><div class="sectionHead"><h2 id="work">Ongoing Projects</h2><button class="all" hidden type="button" aria-controls="wing heat-sink satellite airfoils spacecraft stage turbopump hybrid aqua-hut aircraft">Expand all</button></div>
+
+
+<details id="wing">
+<summary><span class="num" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 15 18.8 3.5H22L15.2 17 5 21Z M5 18l13.4-9.6 M11.6 18.35l2.1-6.55"/></svg></span><span><span class="name">Wing aerodynamics and structural design</span><span class="kit">SOLIDWORKS · ANSYS Fluent · ANSYS Mechanical · In progress</span><span class="meta">At 30 m/s, the inner half of the modeled wing carried 61% of the predicted lift.</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="inside"><div class="copy"><h3>What</h3><p>I’m designing a tapered NACA 2412 wing and optimizing its internal spar and rib configuration to minimize structural mass while targeting a minimum factor of safety of 1.5.</p>
+<h3>How</h3><p>I developed the parametric wing geometry in SOLIDWORKS and performed a baseline CFD simulation in ANSYS Fluent at 30 m/s and 0° angle of attack. I also conducted a baseline structural analysis in ANSYS Mechanical under a 100 N tip load, evaluating mesh convergence, stress distribution and wingtip deflection.</p>
+<h3>Results</h3><p>The baseline aerodynamic simulation predicted 20.4 N of lift and 1.55 N of drag. The initial structural configuration weighed 1.25 kg and exhibited a maximum deflection of 9.1 mm under the applied tip load.</p>
+<h3>Next Steps</h3><p>I’ll increment the angle of attack to obtain spanwise lift distributions across multiple flight conditions. I’ll then apply the resulting aerodynamic loads in ANSYS Mechanical to optimize spar placement, rib spacing and structural thickness while meeting strength and deflection requirements.</p>
+</div><div class="gallery" id="figures-wing"><div class="buttons" role="group" aria-label="Wing aerodynamics and structural design figures"></div><figure id="wing-figure-3" data-label="Internal structure"><button type="button" class="frame" aria-label="Enlarge Internal structure"><img loading="lazy" alt="Transparent SOLIDWORKS model of the tapered wing showing two spars running from root to tip and ribs across the chord." src="assets/wing-cad.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>The transparent skin reveals the two spars and rib layout of the baseline NACA 2412 wing.</figcaption></figure>
+<figure id="wing-figure-1" data-label="Pressure coefficient"><button type="button" class="frame" aria-label="Enlarge Pressure coefficient"><img loading="lazy" alt="Surface pressure coefficient over the tapered NACA 2412 wing." src="assets/wing-pressure.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>The color scale shows the pressure coefficient across the wing at 0° angle of attack and 30 m/s.</figcaption></figure>
+<figure id="wing-figure-4" data-label="Total deformation"><button type="button" class="frame" aria-label="Enlarge Total deformation"><img loading="lazy" alt="ANSYS deformation contour showing displacement increasing from the fixed root to the wingtip, with the original shape in gray." src="assets/wing-deformation.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>Under a 100 N tip load, the wingtip displaced 9.10 mm. The gray overlay shows the original shape.</figcaption></figure>
+<figure id="wing-figure-5" data-label="Von Mises stress"><button type="button" class="frame" aria-label="Enlarge Von Mises stress"><img loading="lazy" alt="ANSYS equivalent stress contour showing the highest stresses near the wing root." src="assets/wing-stress.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>Peak von Mises stress reached 30.59 MPa under the 100 N tip load.</figcaption></figure>
+</div></div>
+</details>
+
+ 
+<details id="heat-sink">
+<summary><span class="num" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 17.5h20v3H2z M4 17.5V10m4 7.5V10m4 7.5V10m4 7.5V10m4 7.5V10 M6 7c1.7-2-1.7-2.5 0-4.5M12 7c1.7-2-1.7-2.5 0-4.5M18 7c1.7-2-1.7-2.5 0-4.5"/></svg></span><span><span class="name">Heat sink design</span><span class="kit">SOLIDWORKS · ANSYS Fluent · In progress</span><span class="meta">My first airflow simulation showed where air bypasses the fins and where heat builds up in the base.</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="inside"><div class="copy"><h3>What</h3><p>How light can I make a heat sink while keeping the heated surface at or below 80 °C under a 50 W load?</p>
+<h3>How</h3><p>I built a parametric aluminum heat sink in SOLIDWORKS and ran a baseline simulation in Fluent. I traced airflow through the fin channels and compared the pressure and temperature fields.</p>
+<h3>Results</h3><p>The highest temperatures appeared near the center of the base. Some air passed around the fins. I’ll vary fin spacing and compare how it affects thermal resistance, pressure drop and mass.</p>
+</div><div class="gallery" id="figures-heat-sink"><div class="buttons" role="group" aria-label="Plate-fin heat sink design figures"></div><figure id="heat-sink-figure-1" data-label="Airflow"><button type="button" class="frame" aria-label="Enlarge Airflow"><img loading="lazy" alt="Pathlines passing through the fins and around the outside of the heat sink." src="assets/sink-flow.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>The pathlines show where air enters the fin channels and where it flows around the array. Color indicates speed in m/s.</figcaption></figure>
+<figure id="heat-sink-figure-2" data-label="Temperature"><button type="button" class="frame" aria-label="Enlarge Temperature"><img loading="lazy" alt="Front view of the plate fins and base colored by temperature in kelvin." src="assets/sink-temperature.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>The warmest region is near the center of the base, where heat enters the fins.</figcaption></figure>
+<figure id="heat-sink-figure-3" data-label="Static pressure"><button type="button" class="frame" aria-label="Enlarge Static pressure"><img loading="lazy" alt="Static pressure in the air duct, with higher pressure upstream of the fins." src="assets/sink-pressure.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>The pressure field changes across the fin array. I’ll compare the average pressures upstream and downstream for each design.</figcaption></figure>
+</div></div>
+</details>
+ 
+<div class="sectionHead" style="margin-top: 80px;"><h2 id="work">Completed Projects</h2><button class="all" hidden type="button" aria-controls="wing heat-sink satellite airfoils spacecraft stage turbopump hybrid aqua-hut aircraft">Expand all</button></div>
+ 
+<details id="satellite">
+<summary><span class="num" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g transform="rotate(-42 12 12)"><rect x="8.8" y="7.8" width="6.4" height="8.4" rx="1"/><path d="M1 9h5.5v6H1z M17.5 9H23v6h-5.5z M3.75 9v6m16.5-6v6M6.5 12h2.3m6.4 0h2.3M12 16.2v2 M8.3 18a3.7 3.7 0 0 0 7.4 0zM12 5.5V7.8"/></g></svg></span><span><span class="name">Satellite launch loads, vibration and heat transfer</span><span class="kit">MSC Patran · Nastran</span><span class="meta">I located the most flexible panel edges and the hottest region near the onboard electronics.</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="inside"><div class="copy"><h3>What</h3><p>How would the satellite respond to launch accelerations, and where would heat from its electronics concentrate?</p>
+<h3>How</h3><p>I built a shell model of two platforms, six shear panels, a central cylinder and an adapter. I applied accelerations of 2g, 2g and −10g along the three axes, extracted ten vibration modes and modeled conduction and radiation.</p>
+<h3>Results</h3><p>The model predicted a maximum displacement of 0.385 in at a panel edge and a first natural frequency of 11.2 Hz. The upper core cover reached 369 K in the steady-state thermal analysis.</p>
+</div><div class="gallery" id="figures-satellite"><div class="buttons" role="group" aria-label="Satellite launch loads, vibration and heat transfer figures"></div><figure id="satellite-figure-1" data-label="Displacement"><button type="button" class="frame" aria-label="Enlarge Displacement"><img loading="lazy" alt="Satellite displacement contours with the largest movement along an outer shear panel edge." src="assets/satellite-displacement.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>The maximum displacement occurred midway along a panel edge between the restrained platform corners.</figcaption></figure>
+<figure id="satellite-figure-2" data-label="Stress"><button type="button" class="frame" aria-label="Enlarge Stress"><img loading="lazy" alt="Von Mises stress on the satellite shell at a platform joint." src="assets/satellite-stress.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>The highest stress on the displayed shell surface was 2,040 psi at a platform joint.</figcaption></figure>
+<figure id="satellite-figure-3" data-label="First mode"><button type="button" class="frame" aria-label="Enlarge First mode"><img loading="lazy" alt="First mode of the satellite structure at 11.208 Hz." src="assets/satellite-mode.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>In the first vibration mode, the shear panels flex between the platforms. The contours show relative motion.</figcaption></figure>
+<figure id="satellite-figure-4" data-label="Temperature"><button type="button" class="frame" aria-label="Enlarge Temperature"><img loading="lazy" alt="Satellite temperature contours with a warm central region on the upper core cover." src="assets/satellite-temperature.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>The steady-state temperature ranged from 201 K at a panel edge to 369 K near the electronics.</figcaption></figure>
+</div></div>
+</details>
+ 
+<details id="airfoils">
+<summary><span class="num" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 6.8C8 3 15 5.6 22 8M22 14C15 11 9.2 8.1 4.8 9.6 1.1 10.9 1.7 14 5.3 13.9Q13 13.2 22 14ZM2 17.2q2.2 1.2 6.2.8 6.5-.65 13.8.2"/></svg></span><span><span class="name">Airfoil selection for cruise and a 2g turn</span><span class="kit">XFOIL · MATLAB</span><span class="meta">The P-51D had the lowest predicted cruise drag of the three sections and met the lift target for a 2g turn.</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="inside"><div class="copy"><h3>What</h3><p>Which airfoil would minimize drag at cruise while generating enough lift for a 2g turn?</p>
+<h3>How</h3><p>I analyzed the NACA 0012, NACA 23012 and P-51D in 0.5° increments in XFOIL. I plotted the results in MATLAB and compared drag at the same cruise lift coefficient of 0.251.</p>
+<h3>Results</h3><p>I chose the P-51D. Its predicted cruise drag coefficient was about 0.0041, and it reached the target lift coefficient of 0.502 at about 3° angle of attack.</p>
+</div><div class="gallery" id="figures-airfoils"><div class="buttons" role="group" aria-label="Airfoil selection for cruise and a 2g turn figures"></div><figure id="airfoils-figure-1" data-label="Drag polars"><button type="button" class="frame" aria-label="Enlarge Drag polars"><img loading="lazy" alt="Drag versus lift coefficient for the NACA 0012, NACA 23012 and P-51D." src="assets/airfoil-polar.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>At the cruise lift coefficient of 0.251, predicted drag coefficients were about 0.0041 for the P-51D, 0.0050 for the NACA 0012 and 0.0055 for the NACA 23012.</figcaption></figure>
+<figure id="airfoils-figure-2" data-label="Lift-to-drag ratio"><button type="button" class="frame" aria-label="Enlarge Lift-to-drag ratio"><img loading="lazy" alt="Lift-to-drag ratio for three airfoils across a range of angles of attack." src="assets/airfoil-efficiency.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>The NACA 23012 reached a peak lift-to-drag ratio of 167 at 8°. The P-51D performed best at the specified cruise point.</figcaption></figure>
+<figure id="airfoils-figure-3" data-label="Surface pressure"><button type="button" class="frame" aria-label="Enlarge Surface pressure"><img loading="lazy" alt="Pressure coefficient along the P-51D chord for level flight, a 2g turn and near stall." src="assets/airfoil-cruise.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>The leading-edge suction peak grew as the angle of attack increased from level flight through the turn to near stall.</figcaption></figure>
+<figure id="airfoils-figure-4" data-label="Wing loading"><button type="button" class="frame" aria-label="Enlarge Wing loading"><img loading="lazy" alt="Spanwise lift distribution for a 39 ft wing in level flight, a 2g turn and near stall." src="assets/airfoil-turn.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>For this 39 ft wing study, the modeled turn shifted lift toward the right wing. The level-flight distribution was symmetric.</figcaption></figure>
+</div></div>
+</details>
+ 
+<details id="spacecraft">
+<summary><span class="num" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.7"/><path d="M4.42 13.4C-2 20 .5 24.4 14.1 14.8 26.4 6 22.9 1.4 16.7 4.3"/><circle cx="18.8" cy="10.9" r="1.7" fill="white"/></svg></span><span><span class="name">Satellite orbit maintenance</span><span class="kit">Electric propulsion · Mission analysis</span><span class="meta">For a five-year mission, the hydrazine system required an estimated 12.4 times as much propellant as the xenon system.</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="inside"><div class="copy"><h3>What</h3><p>I compared two propulsion systems for keeping a satellite in a 250 km orbit for five years.</p>
+<h3>How</h3><p>I sized a xenon ion thruster, propellant tank and solar array. I accounted for the additional drag from a larger array when calculating how much thrust each system needed.</p>
+<h3>Results</h3><p>The model predicted 47 kg of xenon and 584 kg of hydrazine for the same mission. The electric system traded that propellant saving for a larger solar array, 1.78 m² compared with 1.05 m².</p>
+</div></div>
+</details>
+ 
+<details id="turbopump">
+<summary><span class="num" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.7"/><circle cx="12" cy="12" r="2.7"/><path transform="rotate(0 12 12)" d="M12 9.3Q16.5 8.6 16.8 3.57"/><path transform="rotate(60 12 12)" d="M12 9.3Q16.5 8.6 16.8 3.57"/><path transform="rotate(120 12 12)" d="M12 9.3Q16.5 8.6 16.8 3.57"/><path transform="rotate(180 12 12)" d="M12 9.3Q16.5 8.6 16.8 3.57"/><path transform="rotate(240 12 12)" d="M12 9.3Q16.5 8.6 16.8 3.57"/><path transform="rotate(300 12 12)" d="M12 9.3Q16.5 8.6 16.8 3.57"/></svg></span><span><span class="name">Liquid rocket turbopump sizing</span><span class="kit">Fluid mechanics · Regenerative cooling</span><span class="meta">The fuel pump needed higher discharge pressure, while the oxygen pump required more shaft power.</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="inside"><div class="copy"><h3>What</h3><p>I sized the fuel and oxidizer pumps for a liquid rocket engine with a common drive shaft.</p>
+<h3>How</h3><p>I calculated pressure rise, flow rate, hydraulic head and power for each pump. I included the cooling jacket pressure loss in the fuel circuit and evaluated inlet conditions for cavitation.</p>
+<h3>Results</h3><p>The fuel pump needed a discharge pressure of 12.8 MPa to supply the cooling circuit. The oxygen pump required 11.7 MPa and handled more flow, drawing an estimated 0.97 MW versus 0.64 MW for the fuel pump.</p>
+</div></div>
+</details>
+ 
+<details id="aqua-hut">
+<summary><span class="num" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.1C10.4 4.8 4.6 10.7 4.6 14.6a7.4 7.4 0 0 0 14.8 0C19.4 10.7 13.6 4.8 12 2.1ZM4.9 13.2q3.1-2 7.1 0t7.1 0M8.4 16.4q.8 1.8 2.6 2.2"/></svg></span><span><span class="name">Aqua Hut rainwater collector</span><span class="kit">Mechanical design · Arduino · Prototype testing</span><span class="meta">Our four-person team built a scale collector that responds to changes in humidity, temperature and rainfall.</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="inside"><div class="copy"><h3>What</h3><p>We designed a collector for small almond farms. Its folding funnel increases the collection area during rain and covers the stored water between showers.</p>
+<h3>How</h3><p>I helped design the funnel in CAD and integrate the sensors with an Arduino. We tested the sensor readings and servo motion together on the bench.</p>
+<h3>Results</h3><p>In one test sequence, the collector deployed about 35 seconds after the test began and returned to its storage position at about 85 seconds. The sensor traces below show both events.</p>
+</div><div class="gallery" id="figures-aqua-hut"><div class="buttons" role="group" aria-label="Aqua Hut rainwater collector figures"></div><figure id="aqua-hut-figure-1" data-label="Prototype"><button type="button" class="frame" aria-label="Enlarge Bench test"><img loading="lazy" alt="Aqua Hut prototype with a blue servo and sensor wiring connected to a laptop during testing." src="assets/aqua-test.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>We tested the Arduino sensor readings and servo motion together on the Aqua Hut prototype.</figcaption></figure>
+<figure id="aqua-hut-figure-2" data-label="Control logic"><button type="button" class="frame" aria-label="Enlarge Control logic"><img loading="lazy" alt="Team poster flowchart of the temperature, humidity and rain sensor decisions." src="assets/aqua-logic.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>Our control logic uses temperature and humidity to anticipate rain. The rain sensor determines how long the collector stays deployed.</figcaption></figure>
+<figure id="aqua-hut-figure-3" data-label="Circuit schematic"><button type="button" class="frame" aria-label="Enlarge Circuit schematic"><img loading="lazy" alt="The Arduino Uno circuit from the Aqua Hut poster, with three sensor inputs and a servo." src="assets/aqua-circuit.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>Our poster schematic shows how the three sensors and the servo connect to the Arduino Uno.</figcaption></figure>
+<figure id="aqua-hut-figure-4" data-label="Test results"><button type="button" class="frame" aria-label="Enlarge Test results"><img loading="lazy" alt="Poster plots of temperature, humidity and rain sensor output with the two actuation events marked." src="assets/aqua-results.webp"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span></button><figcaption>The upper plot marks deployment at about 35 seconds. The lower plot shows the rain signal crossing the threshold of 60 at about 85 seconds.</figcaption></figure>
+</div></div>
+</details>
+ 
+</section>
+ 
+<footer><span>Davis, California · Open to relocation for Summer 2027 internships</span><a href="#top">Back to top ↑</a></footer>
+</main><dialog aria-labelledby="zoomTitle">
+<div class="toolbar"><strong id="zoomTitle"></strong>
+<button class="tool" id="magnify" aria-label="Zoom in" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M6 10H14"/><path id="plus" d="M10 6V14"/></svg></button>
+<button class="tool" aria-label="Previous figure" id="prev"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5L8 12L15 19"/></svg></button>
+<button class="tool" aria-label="Next figure" id="next"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5L16 12L9 19"/></svg></button>
+<button autofocus class="tool" aria-label="Close viewer" id="close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
+<div id="viewport"><img id="big" alt=""></div><p id="desc" aria-live="polite"></p>
+</dialog>
+<script>
+const entries = Array.from(document.querySelectorAll('details'));
+const projects = Array.from(document.querySelectorAll('#projects > details'));
+const allButton = document.querySelector('.all');
+const viewer = document.querySelector('dialog');
+let active, restore;
+function syncAll(){
+ allButton.textContent=projects.every(p=>p.open)?'Collapse all':'Expand all';
+}
+allButton.hidden=false;
+allButton.addEventListener('click',()=>{
+ const expand=!projects.every(p=>p.open);
+ projects.forEach(p=>p.open=expand);syncAll()
+});
+projects.forEach(p=>p.addEventListener('toggle',syncAll));
+function followLink(){
+ const target=entries.find(e=>'#'+e.id===location.hash);
+ if(target){
+  target.open=true;target.scrollIntoView({block:'start'});
+ }
+}
+window.addEventListener('hashchange',followLink);
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+ if(location.hash===a.hash)followLink();
+}));
+syncAll();
+followLink();
+const pane=document.querySelector('#viewport');
+const magnify=document.querySelector('#magnify');
+function zoom(enlarge){
+  pane.classList.toggle('enlarged',enlarge);
+  pane.scrollTop=0;
+  pane.scrollLeft=0;
+  magnify.setAttribute('aria-pressed',String(enlarge));
+  magnify.setAttribute('aria-label',enlarge?'Fit image':'Zoom in');
+  document.querySelector('#plus').style.display=enlarge?'none':'';
+}
+magnify.onclick=()=>zoom(!pane.classList.contains('enlarged'));
+function showFigure(){
+  zoom(false);
+  const selected = active.figures[active.index];
+  const image = selected.querySelector('img');
+  const big = document.querySelector('#big');
+  big.src = image.src;
+  big.alt = image.alt;
+  document.querySelector('#zoomTitle').textContent = active.title+' · '+selected.dataset.label;
+  document.querySelector('#desc').textContent = selected.querySelector('figcaption').textContent;
+  if(selected.id==='aprl-figure-1') document.querySelector('#desc').replaceChildren(selected.querySelector('figcaption a').cloneNode(true));
+}
+for (const box of document.querySelectorAll('.gallery')){
+  const figures=Array.from(box.querySelectorAll('figure'));
+  const bar=box.querySelector('.buttons');
+  const buttons=[];
+  const group={figures,index:0,select,title:box.closest('details').querySelector('.name').textContent};
+  box.classList.add('ready');
+  function select(index){
+    group.index=index;
+    figures.forEach((f,i)=>{
+      f.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',String(i===index));
+    });
+  }
+  figures.forEach((f,i)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=f.dataset.label;
+    b.setAttribute('aria-controls', f.id);
+    b.addEventListener('keydown',e=>{
+      if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+        e.preventDefault();
+        const n=e.key==='Home'?0:e.key==='End'?figures.length-1:(i+(e.key==='ArrowRight'?1:figures.length-1))%figures.length;
+        select(n);buttons[n].focus();
+      }
+    });
+    b.addEventListener('click',()=>select(i));
+    bar.append(b);
+    buttons.push(b);
+    f.querySelector('.frame').addEventListener('click',()=>{
+      active=group;
+      showFigure();
+      document.querySelector('#prev').hidden=document.querySelector('#next').hidden=figures.length===1;viewer.showModal();
+    });
+  });
+  if(figures.length===1)bar.hidden=true;
+  select(0);
+}
+function step(amount){
+  active.select((active.index+amount+active.figures.length)%active.figures.length);
+  showFigure();
+}
+document.querySelector('#prev').onclick=()=>step(-1);
+document.querySelector('#next').onclick=()=>step(1);
+document.querySelector('#close').onclick=()=>viewer.close();
+viewer.addEventListener('keydown',e=>{
+  if(!pane.classList.contains('enlarged')&&e.key==='ArrowLeft')step(-1);
+  if(!pane.classList.contains('enlarged')&&e.key==='ArrowRight')step(1);
+});
+viewer.addEventListener('click',e=>{
+  const r=viewer.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close();
+});
+viewer.addEventListener('close',()=>{
+  active.figures[active.index].querySelector('.frame').focus({preventScroll:true});
+});
+window.addEventListener('beforeprint',()=>{
+  restore=entries.map(p=>[p.open,p.hidden]);
+  entries.forEach(p=>{p.open=true;p.hidden=false});
+});
+window.addEventListener('afterprint',()=>entries.forEach((p,i)=>{[p.open,p.hidden]=restore[i]}));
+
+</script>
+</body>
+</html>
